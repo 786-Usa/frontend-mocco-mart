@@ -3,10 +3,8 @@ import CustomButton from "../components/common/CustomButton";
 import CustomFormInput from "../components/common/inputs/CustomFormInput";
 import { useLoginUserMutation } from "../services/api/index.js";
 import { useNavigate } from "react-router-dom";
-import { setCredentials } from "../services/store/slices/authSlice.js";
-import { useDispatch } from "react-redux";
+
 const SignIn = () => {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [loginUser] = useLoginUserMutation();
 
@@ -18,13 +16,11 @@ const SignIn = () => {
 
     try {
       const data = await loginUser({ email, password }).unwrap();
-      dispatch(
-        setCredentials({
-          user: data.userData,
-        })
-      );
-      console.log("Login successful:", data.userData);
-      navigate("/");
+      if (data) {
+        localStorage.setItem("isLoggedIn", JSON.stringify(true));
+        console.log("Login successful:", data.userData);
+        navigate("/");
+      }
     } catch (error) {
       console.error("Login failed:", error);
       alert("Login failed. Please check your credentials and try again.");

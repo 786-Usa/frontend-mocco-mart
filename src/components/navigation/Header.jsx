@@ -4,14 +4,32 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import SearchIcon from "@mui/icons-material/Search";
-import { Menu } from "lucide-react";
+import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
+import { useLogoutUserMutation } from "../../services/api";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
+  const navigate = useNavigate();
   // const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
   const handleChange = (e) => {
     setSearch(e.target.value);
   };
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  const [data] = useLogoutUserMutation();
+  const handleLogout = () => {
+    try {
+      const loggedOut = data().unwrap();
+      if (loggedOut) {
+        localStorage.removeItem("isLoggedIn");
+        console.log("Logged Out Successfully");
+        navigate("/login");
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <header className="w-full sticky top-0 bg-white shadow-md py-4 sm:px-8 z-[9999]">
       <div className="container mx-auto px-4 flex justify-between items-center">
@@ -75,10 +93,20 @@ const Header = () => {
               className="rounded-full bg-gray-100 hover:text-red-600 cursor-pointer p-1"
               fontSize="large"
             />
-            <PersonOutlineIcon
-              className="rounded-full bg-red-100 text-red-600 cursor-pointer p-1"
-              fontSize="large"
-            />
+
+            {isLoggedIn && (
+              <>
+                <PersonOutlineIcon
+                  className="rounded-full bg-red-100 text-red-600 cursor-pointer p-1"
+                  fontSize="large"
+                />
+                <LogoutRoundedIcon
+                  className="rounded-full bg-red-100 text-red-600 cursor-pointer p-1"
+                  fontSize="large"
+                  onClick={handleLogout}
+                />
+              </>
+            )}
           </div>
         </div>
       </div>

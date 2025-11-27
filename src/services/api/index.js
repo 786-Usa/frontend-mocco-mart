@@ -26,10 +26,16 @@ export const moccoMartApi = createApi({
           body: loginData,
         })
       }),
+      logoutUser:builder.mutation({
+        query: () => ({
+          url: '/users/logout',
+          method: 'POST',
+        })
+      }),
 
 
   }),
 })
 
 export const { useGetProductsQuery, useGetCategoriesQuery,useLazyGetProductsQuery,
-   useCreateUserMutation, useLoginUserMutation } = moccoMartApi;
+   useCreateUserMutation, useLoginUserMutation , useLogoutUserMutation} = moccoMartApi;
