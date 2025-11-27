@@ -63,10 +63,10 @@ const Header = () => {
             Home
           </a>
           <a href="/contact" className="hover:text-blue-600">
-            Contact us
+            Contact
           </a>
           <a href="/about" className="hover:text-blue-600">
-            About us
+            About
           </a>
           <a href="/signup" className="hover:text-blue-600">
             Sign Up
